@@ -1,0 +1,34 @@
+/* Dans main.css ou App.vue (style NON scoped) */
+
+/* 1. On force html et body à prendre toute la hauteur */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    /* On applique le fond noir ICI, au niveau le plus haut */
+    background-color: #1a1a1a; /* Remplace par ton code couleur exact */
+    color: #ecf0f1; /* Couleur de texte par défaut claire */
+    font-family: sans-serif; /* Ou ta police préférée */
+}
+
+/* 2. On s'assure que le conteneur Vue (#app) prend aussi toute la hauteur */
+#app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 3. Structure de ton App.vue pour que le contenu pousse le fond */
+.main-nav {
+    /* Tes styles de nav actuels */
+    flex-shrink: 0; /* Empêche la nav de rétrécir */
+}
+
+main {
+    flex: 1; /* Occupe tout l'espace restant sous la nav */
+    padding: 20px;
+    /* Optionnel : centre le contenu horizontalement */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Aligne le contenu en haut */
+}
