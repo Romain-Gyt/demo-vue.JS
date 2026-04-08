@@ -1,22 +1,22 @@
 import api from './api'
 
 export const equipmentService = {
-    async getEquipements(){
-        return await api.get('/equipment');
+    getEquipments(){
+        return api.get('/equipment');
     },
 
-    async getEquipmentById(id){
-        return await api.get('/equipment/' + id);
+    getEquipmentById(id){
+        return api.get('/equipment/' + id);
     },
 
-    async addEquipement(newEquipement){
-        return await api.post('/equipment', newEquipement);
+    addEquipment(newEquipment){
+        return api.post('/equipment', newEquipment);
     },
-    async updateEquipement(id, updateEquipement){
-        return await api.put(`/equipment/${id}`, updateEquipement);
+    updateEquipment(id, updateEquipment){
+        return api.put(`/equipment/${id}`, updateEquipment);
     },
 
-    async deleteEquipement(id){
-        return await api.delete(`/equipment/${id}`);
+    deleteEquipment(id){
+        return api.delete(`/equipment/${id}`);
     }
 }

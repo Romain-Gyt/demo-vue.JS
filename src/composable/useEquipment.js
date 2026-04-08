@@ -17,10 +17,10 @@ export function useEquipment() {
     const fetchEquipments = async () => {
         loading.value = true
         try{
-            const response = await equipmentService.getEquipements()
+            const response = await equipmentService.getEquipments()
             equipments.value = response.data.map(normalize)
 
-        } catch(error) {
+        } catch(err) {
             error.value = "Erreur lors du chargement des données"
         } finally {
             loading.value = false
@@ -33,9 +33,9 @@ export function useEquipment() {
             const response = await equipmentService.getEquipmentById(id);
             equipmentToEdit.value = normalize(response.data);
 
-        }catch(error) {
+        }catch(err) {
             error.value = "Erreur lors du chargement de la donnéé"
-            console.error(error)
+            console.error(err)
         } finally {
             loading.value = false
         }
@@ -44,10 +44,10 @@ export function useEquipment() {
     const addEquipment = async (equipment) => {
         loading.value = true
         try{
-            const response = await equipmentService.addEquipement(equipment);
-        } catch(error) {
+            const response = await equipmentService.addEquipment(equipment);
+        } catch(err) {
             error.value = "Erreur lors du chargement de la donnéé"
-            console.error(error)
+            console.error(err)
         } finally {
             loading.value = false
         }
@@ -56,10 +56,10 @@ export function useEquipment() {
     const updateEquipment = async (id,equipment) => {
         loading.value = true
         try{
-            const response = await equipmentService.updateEquipement(id,equipment);
-        } catch(error) {
+            const response = await equipmentService.updateEquipment(id,equipment);
+        } catch(err) {
             error.value = "Erreur lors du chargement de la donnéé"
-            console.error(error)
+            console.error(err)
         } finally {
             loading.value = false
         }
@@ -67,7 +67,7 @@ export function useEquipment() {
 
     const deleteEquipment = async (id) => {
         try {
-            await equipmentService.deleteEquipement(id)
+            await equipmentService.deleteEquipment(id)
             equipments.value = equipments.value.filter(e => e.id !== id)
         } catch (err) {
             error.value = "Erreur lors de la suppression"

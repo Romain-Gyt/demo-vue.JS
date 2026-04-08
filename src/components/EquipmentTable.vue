@@ -29,7 +29,9 @@ const onRowClick =  (id) => {
   emit("edit-equipment",id)
 }
 const onDelete = (id) => {
-  emit('delete-equipment',id);
+  if (window.confirm("Êtes-vous sûr de vouloir supprimer cet équipement ?")) {
+    emit('delete-equipment',id);
+  }
 }
 </script>
 

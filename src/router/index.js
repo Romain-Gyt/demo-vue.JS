@@ -22,4 +22,24 @@ const router = createRouter({
     routes,
 })
 
+router.beforeEach((to, from, next) => {
+    if (to.name === 'admin') {
+        // Since we are checking user store, we need to import it
+        // However, pinia needs to be initialized first
+        // In a real app we might need to handle this differently
+        // but for now let's just allow it or simulate it
+        // The proper way in Vue Router 4 with Pinia:
+        import('@/store/user.js').then(({ useUserStore }) => {
+            const userStore = useUserStore();
+            if (userStore.isAdmin) {
+                next();
+            } else {
+                next({ name: 'home' });
+            }
+        });
+    } else {
+        next();
+    }
+});
+
 export default router;
